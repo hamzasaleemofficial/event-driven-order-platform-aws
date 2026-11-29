@@ -1,7 +1,7 @@
 variable "project_name" {
   description = "The name of the project"
   type        = string
-  default     = "event-driven-order-platform"
+  default     = null
 }
 
 variable "monitoring_alert_email" {
@@ -13,7 +13,7 @@ variable "monitoring_alert_email" {
 variable "environment" {
   description = "The environment name (e.g., dev, staging, prod)"
   type        = string
-  default     = "dev"
+  default     = null
 }
 
 variable "github_oidc_role_name" {
