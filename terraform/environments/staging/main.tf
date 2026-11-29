@@ -380,8 +380,8 @@ module "github_oidc" {
 
   role_name = var.github_oidc_role_name
 
-  github_repository = var.github_repository
-  github_branch     = var.environment
+  github_repository  = var.github_repository
+  github_branch      = var.environment
   github_environment = var.environment
 
   tags = var.tags
