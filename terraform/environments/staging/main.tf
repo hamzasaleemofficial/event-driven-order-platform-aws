@@ -382,6 +382,7 @@ module "github_oidc" {
 
   github_repository = var.github_repository
   github_branch     = var.environment
+  github_environment = var.environment
 
   tags = var.tags
 }
