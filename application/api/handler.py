@@ -212,4 +212,5 @@ def lambda_handler(event, context):
 
     return create_response(405, {"error": "Method not allowed"})
 
+
 # CI/CD deployment validation.
