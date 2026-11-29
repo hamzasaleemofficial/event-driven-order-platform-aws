@@ -13,6 +13,12 @@ variable "github_branch" {
   type        = string
 }
 
+variable "github_environment" {
+  description = "GitHub Environment allowed to assume the IAM role"
+  type        = string
+  default     = null
+}
+
 variable "tags" {
   description = "Tags applied to AWS resources"
   type        = map(string)
