@@ -28,6 +28,24 @@ variable "alarm_sns_topic_arn" {
   default     = null
 }
 
+variable "enable_lambda_alarm" {
+  description = "Whether to create the Lambda error alarm"
+  type        = bool
+  default     = false
+}
+
+variable "enable_sqs_dlq_alarm" {
+  description = "Whether to create the SQS DLQ alarm"
+  type        = bool
+  default     = false
+}
+
+variable "enable_api_gateway_alarm" {
+  description = "Whether to create the API Gateway 5xx alarm"
+  type        = bool
+  default     = false
+}
+
 variable "tags" {
   description = "Tags applied to monitoring resources"
   type        = map(string)

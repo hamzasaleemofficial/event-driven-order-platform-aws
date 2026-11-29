@@ -2,7 +2,7 @@ module "lambda_error_alarm" {
   source  = "terraform-aws-modules/cloudwatch/aws//modules/metric-alarm"
   version = "~> 3.0"
 
-  count = var.lambda_function_name != null ? 1 : 0
+  count = var.enable_lambda_alarm ? 1 : 0
 
   alarm_name          = "${var.lambda_function_name}-errors"
   alarm_description   = "Lambda errors: one or more failures within five minutes"
@@ -31,7 +31,7 @@ module "sqs_dlq_alarm" {
   source  = "terraform-aws-modules/cloudwatch/aws//modules/metric-alarm"
   version = "~> 3.0"
 
-  count = var.sqs_dlq_name != null ? 1 : 0
+  count = var.enable_sqs_dlq_alarm ? 1 : 0
 
   alarm_name          = "${var.sqs_dlq_name}-messages-visible"
   alarm_description   = "SQS DLQ contains one or more messages"
@@ -60,7 +60,7 @@ module "api_gateway_5xx_alarm" {
   source  = "terraform-aws-modules/cloudwatch/aws//modules/metric-alarm"
   version = "~> 3.0"
 
-  count = var.api_gateway_id != null ? 1 : 0
+  count = var.enable_api_gateway_alarm ? 1 : 0
 
   alarm_name          = "${var.api_gateway_id}-${var.api_gateway_stage}-5xx"
   alarm_description   = "API Gateway HTTP API: one or more 5xx responses within five minutes"

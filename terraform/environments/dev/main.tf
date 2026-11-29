@@ -296,6 +296,8 @@ module "worker_lambda" {
 module "api_lambda_monitoring" {
   source = "../../modules/monitoring"
 
+  enable_lambda_alarm = true
+
   lambda_function_name = module.api_lambda.function_name
   alarm_sns_topic_arn  = module.monitoring_alerts_topic.topic_arn
 
@@ -304,6 +306,8 @@ module "api_lambda_monitoring" {
 
 module "worker_lambda_monitoring" {
   source = "../../modules/monitoring"
+
+  enable_lambda_alarm = true
 
   lambda_function_name = module.worker_lambda.function_name
   alarm_sns_topic_arn  = module.monitoring_alerts_topic.topic_arn
@@ -314,6 +318,8 @@ module "worker_lambda_monitoring" {
 module "orders_dlq_monitoring" {
   source = "../../modules/monitoring"
 
+  enable_sqs_dlq_alarm = true
+
   sqs_dlq_name        = "${var.project_name}-${var.environment}-orders-dlq"
   alarm_sns_topic_arn = module.monitoring_alerts_topic.topic_arn
 
@@ -322,6 +328,8 @@ module "orders_dlq_monitoring" {
 
 module "api_gateway_monitoring" {
   source = "../../modules/monitoring"
+
+  enable_api_gateway_alarm = true
 
   api_gateway_id      = module.api_gateway.api_id
   api_gateway_stage   = "$default"
