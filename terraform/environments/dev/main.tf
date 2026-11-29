@@ -7,8 +7,8 @@ module "terraform_state" {
 module "kms" {
   source = "../../modules/kms"
 
-  description = "Encryption key for the Event-Driven Order Processing Platform (dev)"
-  alias_name  = "event-driven-order-platform-dev"
+  description = "Encryption key for the Event-Driven Order Processing Platform (${var.environment})"
+  alias_name  = "${var.project_name}-${var.environment}"
 
   allow_cloudwatch_alarm_encryption = true
 
@@ -18,7 +18,7 @@ module "kms" {
 module "orders_table" {
   source = "../../modules/dynamodb"
 
-  table_name  = "event-driven-order-platform-dev-orders"
+  table_name  = "${var.project_name}-${var.environment}-orders"
   kms_key_arn = module.kms.key_arn
 
   tags = var.tags
@@ -27,7 +27,7 @@ module "orders_table" {
 module "orders_queue" {
   source = "../../modules/sqs"
 
-  queue_name  = "event-driven-order-platform-dev-orders"
+  queue_name  = "${var.project_name}-${var.environment}-orders"
   kms_key_arn = module.kms.key_arn
 
   tags = var.tags
@@ -36,7 +36,7 @@ module "orders_queue" {
 module "order_events_topic" {
   source = "../../modules/sns"
 
-  topic_name  = "event-driven-order-platform-dev-order-events"
+  topic_name  = "${var.project_name}-${var.environment}-order-events"
   kms_key_arn = module.kms.key_arn
 
   tags = var.tags
