@@ -151,4 +151,4 @@ jobs:
             -input=false \
             -no-color \
             -lock-timeout=5m \
-            tfplan
+            tfplan 
