@@ -8,6 +8,7 @@ module "github_actions_role" {
 
   oidc_wildcard_subjects = [
     "repo:${var.github_repository}:environment:${var.github_environment}"
+
   ]
 
   policies = {}
